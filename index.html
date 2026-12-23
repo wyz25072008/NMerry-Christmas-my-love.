@@ -719,16 +719,16 @@
     </div>
 
     <div class="polaroids" id="polaroidsContainer">
-      <div class="polaroid p1"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh1.jpg"  alt="Ảnh 1"><span>My love</span></div>
-      <div class="polaroid p2"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh2.jpg"  alt="Ảnh 2"><span>My love</span></div>
-      <div class="polaroid p3"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh3.jpg"  alt="Ảnh 3"><span>My love</span></div>
-      <div class="polaroid p4"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh4.jpg"  alt="Ảnh 4"><span>My love</span></div>
-      <div class="polaroid p5"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh5.jpg"  alt="Ảnh 5"><span>My love</span></div>
-      <div class="polaroid p6"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh6.jpg"  alt="Ảnh 6"><span>My love</span></div>
-      <div class="polaroid p7"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh7.jpg"  alt="Ảnh 7"><span>My love</span></div>
-      <div class="polaroid p8"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh8.jpg"  alt="Ảnh 8"><span>My love</span></div>
-      <div class="polaroid p9"  onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh9.jpg"  alt="Ảnh 9"><span>My love</span></div>
-      <div class="polaroid p10" onclick="changePhoto(this)"><img data-src="../Merry-Christmas/anh10.jpg" alt="Ảnh 10"><span>My love</span></div>
+      <div class="polaroid p1"  onclick="changePhoto(this)"><img src="./anh1.jpg"  alt="Ảnh 1"><span>My love</span></div>
+      <div class="polaroid p2"  onclick="changePhoto(this)"><img src="./anh2.jpg"  alt="Ảnh 2"><span>My love</span></div>
+      <div class="polaroid p3"  onclick="changePhoto(this)"><img src="./anh3.jpg"  alt="Ảnh 3"><span>My love</span></div>
+      <div class="polaroid p4"  onclick="changePhoto(this)"><img src="./anh4.jpg"  alt="Ảnh 4"><span>My love</span></div>
+      <div class="polaroid p5"  onclick="changePhoto(this)"><img src="./anh5.jpg"  alt="Ảnh 5"><span>My love</span></div>
+      <div class="polaroid p6"  onclick="changePhoto(this)"><img src="./anh6.jpg"  alt="Ảnh 6"><span>My love</span></div>
+      <div class="polaroid p7"  onclick="changePhoto(this)"><img src="./anh7.jpg"  alt="Ảnh 7"><span>My love</span></div>
+      <div class="polaroid p8"  onclick="changePhoto(this)"><img src="./anh8.jpg"  alt="Ảnh 8"><span>My love</span></div>
+      <div class="polaroid p9"  onclick="changePhoto(this)"><img src="./anh9.jpg"  alt="Ảnh 9"><span>My love</span></div>
+      <div class="polaroid p10" onclick="changePhoto(this)"><img src="./anh10.jpg" alt="Ảnh 10"><span>My love</span></div>
     </div>
 
     <button class="control-toggle" id="controlToggle" type="button">⚙ Điều chỉnh</button>
@@ -783,21 +783,7 @@
   </div>
 
   <script>
-    // Nạp ảnh Polaroid bằng encodeURI + fallback nếu file chưa tồn tại
-    const fallbackSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#1e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#fde047" font-size="18" font-family="sans-serif">Chạm để đổi ảnh</text></svg>'
-    );
-
-    document.querySelectorAll('.polaroid img[data-src]').forEach(img => {
-      const rawSrc = img.getAttribute('data-src');
-      img.src = encodeURI(rawSrc);
-      img.onerror = () => {
-        if (img.dataset.fallbackApplied) return;
-        img.dataset.fallbackApplied = '1';
-        img.src = fallbackSvg;
-      };
-    });
-
+ 
     function openGift() {
       const gift = document.getElementById('introGift');
       gift.classList.add('opening');
@@ -1024,7 +1010,6 @@
       if (!file || !activeImgEl) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        activeImgEl.dataset.fallbackApplied = '';
         activeImgEl.src = ev.target.result;
       };
       reader.readAsDataURL(file);
